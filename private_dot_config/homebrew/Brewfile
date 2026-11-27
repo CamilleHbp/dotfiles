@@ -15,9 +15,10 @@ tap "openclaw/tap"
 tap "oven-sh/bun", trusted: true
 tap "pikachuexe/freetube", trusted: true
 tap "runpod/runpodctl", trusted: true
-tap "steipete/tap"
+tap "steipete/tap", trusted: { casks: ["codexbar"] }
 tap "stripe/stripe-cli", trusted: true
 tap "timescam/tap", trusted: true
+tap "zennotes/tap"
 # Run your GitHub Actions locally
 brew "act"
 # Simple, modern, secure file encryption
@@ -38,6 +39,8 @@ brew "b2-tools"
 brew "biome"
 # Tuned OpenCL BLAS library
 brew "clblast"
+# Cross-platform make
+brew "cmake"
 # Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
 # Good-lookin' diffs with diff-highlight and more
@@ -114,6 +117,8 @@ brew "neovim"
 brew "nnn"
 # PNG file optimizer
 brew "optipng"
+# OpenSSL based Authenticode signing for PE/MSI/Java CAB files
+brew "osslsigncode"
 # Swiss-army knife of markup format conversion
 brew "pandoc"
 # AI agent toolkit
@@ -136,6 +141,8 @@ brew "rtk"
 brew "rtmpdump"
 # Safe, concurrent, practical language
 brew "rust"
+# Experimental Rust compiler front-end for IDEs
+brew "rust-analyzer"
 # Command-line Interface for Scaleway
 brew "scw"
 # 7-Zip is a file archiver with a high compression ratio
@@ -170,8 +177,6 @@ brew "infisical/get-cli/infisical"
 brew "jetbrains/utils/kotlin-lsp", trusted: true
 # Lightning-fast macOS screenshots & AI vision analysis
 brew "openclaw/tap/peekaboo", trusted: true
-# Menu bar usage and status CLI
-brew "steipete/tap/codexbar", trusted: true
 # CLI tool to pay respects
 brew "timescam/tap/pay-respects"
 # Free video downloader
@@ -186,54 +191,48 @@ cask "anydesk"
 cask "anytype"
 # Application uninstaller
 cask "appcleaner"
+# Installer and updater for the Craft App Suite
+cask "artcraft-launcher"
 # Web browser focusing on privacy
 cask "brave-browser"
 # Bittorrent client
 cask "camille/local-qbittorrent/c0re100-qbittorrent", trusted: true
 # E-books management software
 cask "calibre"
-# Design tool
-cask "canva"
 # OpenAI's official ChatGPT desktop app
 cask "chatgpt"
+# Anthropic's official Claude AI desktop app
+cask "claude"
 # Screen capturing tool
 cask "cleanshot"
-# Menu bar usage monitor for Codex and Claude
-cask "steipete/tap/codexbar", trusted: true
-# Brings the power of Copilot coding agent directly to your terminal
-cask "copilot-cli@prerelease"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
+# Plain-text editor for web pages, program source codes and more
+cask "coteditor"
 # Tool to run Windows software
 cask "crossover"
+# Convert video, audio and subtitles into DCP (Digital Cinema Package)
+cask "dcp-o-matic"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
 # Developer platform
 cask "dotnet-sdk"
 # Developer platform
 cask "dotnet-sdk@8"
-# Online diagram software
-cask "drawio"
 # Waterfall-style image viewer
 cask "flowvision"
-# UI toolkit for building applications for mobile, web and desktop
-cask "flutter"
 cask "font-fira-code-nerd-font"
 cask "font-hack-nerd-font"
 cask "font-jetbrains-mono-nerd-font"
 cask "font-meslo-lg-nerd-font"
 cask "font-symbols-only-nerd-font"
 cask "font-zed-mono-nerd-font"
-# Game client
-cask "gog-galaxy"
 # IRC client
 cask "halloy"
 # Free and open-source media player
 cask "iina"
-# Vector graphics editor
-cask "inkscape"
 # Terminal emulator as alternative to Apple's Terminal app
 cask "iterm2"
-# Download manager
-cask "jdownloader"
 # Keyboard customiser
 cask "karabiner-elements"
 # Free and open-source painting and sketching program
@@ -256,14 +255,14 @@ cask "nextcloud"
 cask "notunes"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
+# Verify system files structure, run miscellaneous maintenance and more
+cask "onyx"
 # File manager
 cask "path-finder"
 # Client for the pCloud virtual cloud storage service
 cask "lyraphase/pcloud/pcloud-drive"
 # YouTube player focusing on privacy
 cask "pikachuexe/freetube/pikachuexe-freetube"
-# Client for Proton Mail and Proton Calendar
-cask "proton-mail"
 # VPN client focusing on security
 cask "protonvpn"
 # Imaging utility to install operating systems to a microSD card
@@ -272,90 +271,36 @@ cask "raspberry-pi-imager"
 cask "remanager"
 # Instant messaging application focusing on security
 cask "signal"
+# File sharing network
+cask "soulseek"
 # Video game digital distribution service
 cask "steam"
 # Command-line client for Steam
 cask "steamcmd"
 # Open-source media center
 cask "stremio@beta"
-# Remote access and connectivity software focused on security
-cask "teamviewer"
 # Unpacks archive files
 cask "the-unarchiver"
 # Music streaming service with high fidelity sound and hi-def video quality
 cask "tidal"
 # Web browser focusing on security
 cask "tor-browser"
-# Multimedia player
-cask "vlc"
+# Binary releases of VS Code without MS branding/telemetry/licensing
+cask "vscodium"
 # Gecko based web browser
 cask "zen"
-vscode "alefragnani.project-manager"
-vscode "artdiniz.quitcontrol-vscode"
-vscode "astro-build.astro-vscode"
-vscode "bierner.markdown-mermaid"
-vscode "biomejs.biome"
-vscode "bokuweb.vscode-ripgrep"
-vscode "charliermarsh.ruff"
-vscode "cweijan.vscode-database-client2"
-vscode "dart-code.dart-code"
-vscode "dart-code.flutter"
-vscode "davidanson.vscode-markdownlint"
-vscode "eamodio.gitlens"
-vscode "editorconfig.editorconfig"
-vscode "elagil.pre-commit-helper"
-vscode "fill-labs.dependi"
-vscode "foxundermoon.shell-format"
-vscode "github.vscode-github-actions"
-vscode "github.vscode-pull-request-github"
-vscode "gruntfuggly.todo-tree"
-vscode "inferrinizzard.prettier-sql-vscode"
-vscode "jcassio-dev.prisma-summary"
-vscode "kavish.hex-to-hsl"
-vscode "mathematic.vscode-pdf"
-vscode "matt-meyers.vscode-dbml"
-vscode "meganrogge.template-string-converter"
-vscode "mikoz.autoflake-extension"
-vscode "mindaro-dev.file-downloader"
-vscode "ms-azuretools.vscode-azure-github-copilot"
-vscode "ms-azuretools.vscode-azure-mcp-server"
-vscode "ms-azuretools.vscode-azureresourcegroups"
-vscode "ms-azuretools.vscode-docker"
-vscode "ms-edgedevtools.vscode-edge-devtools"
-vscode "ms-ossdata.vscode-pgsql"
-vscode "ms-python.black-formatter"
-vscode "ms-python.debugpy"
-vscode "ms-python.isort"
-vscode "ms-python.python"
-vscode "ms-python.vscode-pylance"
-vscode "ms-python.vscode-python-envs"
-vscode "ms-vscode-remote.remote-containers"
-vscode "ms-vscode-remote.remote-ssh"
-vscode "ms-vscode-remote.remote-ssh-edit"
-vscode "ms-vscode.remote-explorer"
-vscode "mvllow.rose-pine"
-vscode "naumovs.color-highlight"
-vscode "nicolas-liger.dbml-viewer"
-vscode "openai.chatgpt"
-vscode "openai.codex-audio"
-vscode "pkief.material-icon-theme"
-vscode "prisma.prisma"
-vscode "redhat.vscode-yaml"
-vscode "richie5um2.vscode-sort-json"
-vscode "ryuta46.multi-command"
-vscode "samueltscott.maximizeterminal"
-vscode "simonsiefke.svg-preview"
-vscode "stackbreak.comment-divider"
-vscode "tyriar.sort-lines"
-vscode "upstash.context7-mcp"
+# Keyboard-first, local-first Markdown notes with vim motions and live preview
+cask "zennotes/tap/zennotes", trusted: true
+vscode "cherrymarkdownpublisher.cherry-markdown"
+vscode "raymondthurman.ravenwood"
 vscode "vscodevim.vim"
-vscode "xshrim.txt-syntax"
-vscode "yrm.type-challenges"
-vscode "yzhang.markdown-all-in-one"
-vscode "zengxingxin.sort-js-object-keys"
 go "golang.org/x/tools/gopls"
 go "github.com/tmedwards/tweego"
 cargo "ck3-tiger"
 cargo "steamguard-cli"
 cargo "trunk"
 cargo "wasm-bindgen-cli"
+uv "serena-agent"
+npm "corepack"
+npm "ctx7"
+npm "figma-ds-cli"

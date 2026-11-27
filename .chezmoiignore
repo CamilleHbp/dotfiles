@@ -3,9 +3,9 @@ README.md
 
 # Symlinked application folders and files
 darwin/
-vscode_settings.json
 
 {{ if ne .chezmoi.os "darwin" }}
-    private_dot_config/iterm2
-    private_Library
+    .proto/bin/proto
+    .config/iterm2
+    Library
 {{ end }}
