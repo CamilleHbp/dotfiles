@@ -27,7 +27,7 @@ Host nf-ovh
 
 Host remarkable
   User root
-  HostName 192.168.1.33
+  HostName 192.168.1.58
   AddKeysToAgent yes
   IdentitiesOnly yes
   IdentityFile ~/.ssh/id_ed25519
