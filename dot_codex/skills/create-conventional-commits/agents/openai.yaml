@@ -1,0 +1,4 @@
+interface:
+  display_name: "Conventional Commits"
+  short_description: "Create conventional commits and push to GitHub"
+  default_prompt: "Use $create-conventional-commits to create one commit per concern and push to GitHub unless I explicitly request local-only commits."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deploy"
+  short_description: "Commit, push to GitHub, and deploy to production"
+  default_prompt: "Use $deploy to commit the intended changes, push to GitHub, and deploy the affected application to production."

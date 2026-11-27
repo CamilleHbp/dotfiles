@@ -1,0 +1,4 @@
+interface:
+  display_name: "TinaCMS Astro Visual Editing"
+  short_description: "Implement reliable TinaCMS editing in Astro"
+  default_prompt: "Use $tinacms-astro-visual-editing to implement TinaCMS visual editing in this Astro project."

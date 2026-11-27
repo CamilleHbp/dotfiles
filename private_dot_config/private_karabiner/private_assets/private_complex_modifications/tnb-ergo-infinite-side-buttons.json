@@ -1,0 +1,40 @@
+{
+  "title": "TnB Ergo Infinite side buttons",
+  "rules": [
+    {
+      "description": "Map Option+Left/Right to mouse button4/button5",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "left_arrow",
+            "modifiers": {
+              "mandatory": ["option"],
+              "optional": ["any"]
+            }
+          },
+          "to": [
+            {
+              "pointing_button": "button4"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "right_arrow",
+            "modifiers": {
+              "mandatory": ["option"],
+              "optional": ["any"]
+            }
+          },
+          "to": [
+            {
+              "pointing_button": "button5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
