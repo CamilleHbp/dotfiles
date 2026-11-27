@@ -7,5 +7,12 @@ darwin/
 {{ if ne .chezmoi.os "darwin" }}
     .proto/bin/proto
     .config/iterm2
+    .chezmoiscripts/darwin/**
+    .config/karabiner
     Library
 {{ end }}
+
+# Sign in on each machine.
+.config/argocd/config
+.config/auth0/config.json
+.config/exercism/user.json

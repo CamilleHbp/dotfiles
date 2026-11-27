@@ -5,3 +5,7 @@ darwin/Kodi/**/__pycache__
 darwin/Kodi/addons/packages 
 darwin/Kodi/userdata/Thumbnails
 darwin/Kodi/userdata/addon_data/service.subtitles.a4ksubtitles/temp
+# Local CLI credentials
+/private_dot_config/argocd/private_config
+/private_dot_config/private_auth0/private_config.json
+/private_dot_config/exercism/user.json
