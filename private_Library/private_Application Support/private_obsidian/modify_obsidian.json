@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+import json
+import sys
+
+original = sys.stdin.buffer.read()
+settings = json.loads(original) if original.strip() else {}
+if settings.get("cli") is True:
+    sys.stdout.buffer.write(original)
+else:
+    settings["cli"] = True
+    print(json.dumps(settings, ensure_ascii=False, indent=2))
