@@ -1,15 +1,6 @@
 #!/bin/sh
 
-#### Unofficial Bash Strict Mode ###
-# See http://redsymbol.net/articles/unofficial-bash-strict-mode/
-
-# -e: exit on error
-# -u: exit on unset variables
-# -o pipefail: prevents errors in a pipeline from being masked 
-set -euo pipefail
-# IFS (Internal Field Separator): controls what Bash calls word splitting.
-# When set to a string, each character in the string is considered by Bash to separate words
-IFS=$'\n\t'
+set -eu
 
 log_color() {
   color_code="$1"
@@ -62,14 +53,10 @@ script_dir="$(cd -P -- "$(dirname -- "$(command -v -- "$0")")" && pwd -P)"
 # Use a prompt to ask if init should be run or not
 set -- init --source="${script_dir}"
 
-# --one-shot is the equivalent of --apply, --depth=1, --force, --purge, and --purge-binary.
-# It attempts to install your dotfiles with chezmoi and then remove all traces of chezmoi from the system.
-# This is useful for setting up temporary environments (e.g. Docker containers).
 if [ -n "${DOTFILES_ONE_SHOT-}" ]; then
-  set -- "$@" --one-shot
-else
-  set -- "$@" --apply CamilleHbp
+  error "These dotfiles use symlinks into this checkout. Keep it installed for as long as you use them."
 fi
+set -- "$@" --apply
 
 # The --debug flag makes chezmoi print very detailed step by step information.
 if [ -n "${DOTFILES_DEBUG-}" ]; then

@@ -21,10 +21,12 @@
 {{-   end -}}
 {{- end -}}
 
-{{- $personal := promptBool "Is this a personal computer? (y/n)" false -}}
-{{- $git_email := promptString "Git email address for the author/committer" }}
-{{- $git_name := promptString "Git username for the author/committer" }}
-{{- $nf_dev_dir := promptString "Nos Futurs dev folder (relative to ~)" }}
+{{- $personal := promptBoolOnce . "personal" "Is this a personal computer? (y/n)" false -}}
+{{- $git_email := promptStringOnce . "git_email" "Git email address for the author/committer" }}
+{{- $git_name := promptStringOnce . "git_name" "Git username for the author/committer" }}
+{{- $nf_dev_dir := promptStringOnce . "nf_dev_dir" "Nos Futurs dev folder (relative to ~)" }}
+
+sourceDir = {{ .chezmoi.sourceDir | quote }}
 
 [data]
     nf_dev_dir={{ $nf_dev_dir | quote }}

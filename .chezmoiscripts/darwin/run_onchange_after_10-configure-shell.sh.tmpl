@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eu
+
+prefix={{ if eq .chezmoi.arch "arm64" }}/opt/homebrew{{ else }}/usr/local{{ end }}
+if [[ "$(dscl . -read "/Users/$(id -un)" UserShell)" != "UserShell: $prefix/bin/zsh" ]]; then
+  sudo chsh -s "$prefix/bin/zsh" "$(id -un)"
+fi
+"$prefix/opt/fzf/install" --key-bindings --completion --no-update-rc --no-bash --no-fish

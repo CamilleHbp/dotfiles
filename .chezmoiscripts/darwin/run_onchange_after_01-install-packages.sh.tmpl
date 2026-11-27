@@ -1,82 +1,14 @@
-#!/bin/sh
-
-# --------------------------- Exit if not on MacOS --------------------------- #
-{{- if ne .chezmoi.os "darwin" -}}
-return 0
-{{- end -}}
-
-# ---------------------------------------------------------------------------- #
-#                          Unofficial Bash Strict Mode                         #
-# ---------------------------------------------------------------------------- #
-# See http://redsymbol.net/articles/unofficial-bash-strict-mode/
-# -e: exit on error
-# -u: exit on unset variables
-# -o pipefail: prevents errors in a pipeline from being masked
+#!/bin/bash
 set -euo pipefail
-# IFS (Internal Field Separator): controls what Bash calls word splitting.
-# When set to a string, each character in the string is considered by Bash to separate words
-IFS=$'\n\t'
 
-# ---------------------------------------------------------------------------- #
-#                                     Logs                                     #
-# ---------------------------------------------------------------------------- #
-log_color() {
-  wait
-  color_code="$1"
-  shift
-  printf "\033[${color_code}m%s\033[0m\n" "$*" >&2
-}
-# -------------------------------- Log colours ------------------------------- #
-log_blue() { log_color "0;34" "$@"; }
-log_green() { log_color "0;32" "$@"; }
-log_orange() { log_color "0;33" "$@"; }
-log_red() { log_color "0;31" "$@"; }
-# --------------------------------- Log state -------------------------------- #
-log_error() { log_red "❌ $@"; }
-log_success() { log_green "✅ $@"; }
-log_task() { log_blue "🔃 $@"; }
-log_warning() { log_orange "⚠️ $@"; }
-# ---------------------------- Log exit functions ---------------------------- #
-error() {
-  log_error "$@"
-  exit 1
-}
-success() {
-  log_success "$@"
-  exit 0
-}
-
-# ---------------------------------------------------------------------------- #
-#                                    Script                                    #
-# ---------------------------------------------------------------------------- #
-
-log_task "[Packages] SETUP"
-
-# ---------------------------------------------------------------------------- #
-#                                   Homebrew                                   #
-# ---------------------------------------------------------------------------- #
-
-# --------------------------- Package installation --------------------------- #
-log_task "[Packages] Homebrew packages installation"
 export HOMEBREW_BUNDLE_FILE="$HOME/.config/homebrew/Brewfile"
-if [[ -s $HOMEBREW_BUNDLE_FILE ]]; then
-  brew bundle --no-upgrade --no-lock --file=$HOMEBREW_BUNDLE_FILE
-  log_success "[Packages] Homebrew packages installed"
-else
-  log_error "Cannot install Homebrew bundle: HOMEBREW_BUNDLE_FILE is not set or does not exist."
+# Brewfile: {{ include "private_dot_config/homebrew/Brewfile" | sha256sum }}
+# Cask: {{ include "darwin/Homebrew/c0re100-qbittorrent.rb" | sha256sum }}
+brew_bin={{ if eq .chezmoi.arch "arm64" }}/opt/homebrew{{ else }}/usr/local{{ end }}/bin/brew
+eval "$("$brew_bin" shellenv)"
+tap_dir="$(brew --repository)/Library/Taps/camille/homebrew-local-qbittorrent"
+if [[ ! -f "$tap_dir/Casks/c0re100-qbittorrent.rb" ]]; then
+  mkdir -p "$tap_dir/Casks"
+  cp {{ joinPath .chezmoi.sourceDir "darwin/Homebrew/c0re100-qbittorrent.rb" | quote }} "$tap_dir/Casks/"
 fi
-
-# ---------------------------------------------------------------------------- #
-#                                Custom packages                               #
-# ---------------------------------------------------------------------------- #
-log_task "[Packages] Custom packages installation"
-# Check how to execute the script
-# bash <(curl -sSL https://spotx-official.github.io/run.sh) -B --installmac
-curl -sSL -O https://spotx-official.github.io/run.sh
-chmod +x run.sh
-./run.sh -B --installmac
-rm run.sh
-log_success "[Packages] Custom packages installed"
-
-# ---------------------------------------------------------------------------- #
-log_success "[Packages] DONE"
+brew bundle install --no-upgrade --file="$HOMEBREW_BUNDLE_FILE"

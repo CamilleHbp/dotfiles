@@ -87,12 +87,6 @@ export LANG=en_GB.UTF-8
 # export DOCKER_DEFAULT_PLATFORM=linux/amd64
 
 # ---------------------------------------------------------------------------- #
-#                                  Homebrew                                    #
-# ---------------------------------------------------------------------------- #
-# Add Homebrew to PATH
-export PATH="/opt/homebrew/bin:$PATH"
-
-# ---------------------------------------------------------------------------- #
 #                                  Pay Respect                                 #
 # ---------------------------------------------------------------------------- #
 # See: https://codeberg.org/iff/pay-respects/
@@ -131,7 +125,7 @@ export EDITOR=nvim
 export VISUAL="$EDITOR"
 
 # Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/camille/.lmstudio/bin"
+export PATH="$PATH:$HOME/.lmstudio/bin"
 
 # Scaleway CLI autocompletion initialization
 eval "$(scw autocomplete script shell=zsh)"
