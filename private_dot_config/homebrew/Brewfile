@@ -31,8 +31,6 @@ brew "argocd"
 brew "aria2"
 # General-purpose data compression with high compression ratio
 brew "xz"
-# Microsoft Azure CLI 2.0
-brew "azure-cli"
 # B2 Cloud Storage Command-Line Tools
 brew "b2-tools"
 # Toolchain of the web
@@ -303,4 +301,3 @@ cargo "wasm-bindgen-cli"
 uv "serena-agent"
 npm "corepack"
 npm "ctx7"
-npm "figma-ds-cli"
